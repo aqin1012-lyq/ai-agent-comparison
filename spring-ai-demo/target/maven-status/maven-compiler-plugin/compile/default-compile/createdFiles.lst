@@ -1,0 +1,8 @@
+com/example/springai/SpringAiDemoApplication.class
+com/example/springai/chat/SpringAiDemoRunner.class
+com/example/springai/functioncalling/FunctionCallingDemo.class
+com/example/springai/rag/RagDemo.class
+com/example/springai/memory/ChatMemoryDemo.class
+com/example/springai/config/SpringAiConfig.class
+com/example/springai/chat/BasicChatDemo.class
+com/example/springai/react/ReactAgentDemo.class

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>ai-agent-comparison</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>spring-ai-demo</artifactId>
+    <name>Spring AI Demo - Official Spring AI Framework</name>
+    <description>
+        演示 Spring AI 官方框架的各种 Agent 模式：
+        1. ChatClient - 基础对话抽象层
+        2. Function Calling - 工具调用（@Tool 注解 / ToolCallback 接口）
+        3. ReAct Agent - 手动实现推理+行动循环
+        4. ChatMemory - 对话记忆 (InMemory / JDBC / Redis)
+        5. RAG - 检索增强生成 (QuestionAnswerAdvisor)
+        6. Streaming - 响应式流式输出
+    </description>
+
+    <dependencies>
+        <!-- Spring Boot Web -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Spring AI OpenAI Starter（1.1.x 新命名，包含 ChatClient/ChatModel/EmbeddingModel/ImageModel） -->
+        <!-- 通过传递依赖自动引入：spring-ai-model, spring-ai-client-chat, spring-ai-vector-store 等 -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-openai</artifactId>
+        </dependency>
+
+        <!--
+            Spring AI 1.1.x 其他模型 Starter（新命名规范）：
+              spring-ai-starter-model-anthropic    (Claude)
+              spring-ai-starter-model-ollama       (本地模型)
+              spring-ai-starter-model-google-genai (Gemini)
+        -->
+
+        <!-- VectorStore API（RAG 演示需要，不在 starter 传递依赖中）-->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-vector-store</artifactId>
+        </dependency>
+
+        <!-- RAG 模块（QuestionAnswerAdvisor 在 spring-ai-advisors-vector-store 中）-->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-advisors-vector-store</artifactId>
+        </dependency>
+
+        <!-- ChatMemory 相关类（MessageWindowChatMemory/InMemoryChatMemoryRepository）
+             已包含在 spring-ai-model 中，由 spring-ai-starter-model-openai 传递引入，无需单独声明 -->
+
+        <!--
+            ⚠️ 不使用 spring-ai-transformers-spring-boot-starter：
+            该依赖会在首次构建时下载 ONNX Runtime + 本地 Embedding 模型（~500MB）。
+            RAG 演示改为使用 OpenAI Embedding 接口（远程调用，无需本地模型）。
+        -->
+
+        <!-- Spring AI PDF Document Reader (用于 RAG 文档加载) -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-pdf-document-reader</artifactId>
+        </dependency>
+
+        <!-- Common Module -->
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>common</artifactId>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
